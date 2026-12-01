@@ -1,0 +1,12 @@
+// Cloudflare deploy config: serves the static Next.js export (`out/`) as plain static assets.
+// With this file present, `npx wrangler deploy` uploads `out/` instead of trying to run Next.js as a server.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wedwingshub",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -29,14 +29,15 @@ npm start          # serves ./out locally
 ### Adding a wedding story
 Add an object to `ALL_WEDDING_STORIES` in `src/services/wedding-stories-service.ts`. The page `/stories/<storySlug>/` is generated at build time.
 
-## Deploying (Cloudflare Pages)
-The site is a static export. Cloudflare Pages builds it from GitHub on every push to `main`.
+## Deploying (Cloudflare)
+The site is a static export. Cloudflare builds it from GitHub on every push to `main`.
+`wrangler.jsonc` tells `npx wrangler deploy` to upload `out/` as static assets (no server needed).
 
 | Setting | Value |
 | --- | --- |
 | Framework preset | None (or "Next.js (Static HTML Export)") |
 | Build command | `npm run build` |
-| Build output directory | `out` |
+| Build output directory | `out` (Pages) — or deploy command `npx wrangler deploy` (Workers) |
 | Node version | from `.node-version` (22) |
 
 ### Images

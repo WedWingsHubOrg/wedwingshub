@@ -6,3 +6,5 @@ next-env.d.ts
 .DS_Store
 .env*
 public/optimized-images/
+.wrangler/
+.dev.vars*
