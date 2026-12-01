@@ -1,9 +1,0 @@
-# Hostinger (Apache) settings for the static Next.js export
-ErrorDocument 404 /404.html
-Options -Indexes
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-</IfModule>

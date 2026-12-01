@@ -33,7 +33,8 @@ export function ParallaxBackgroundImage({
           alt={portfolioPhoto.altText}
           fill
           sizes="100vw"
-          priority={loadWithPriority}
+          preload={loadWithPriority}
+          quality={70}
           className="cover-image"
         />
       </motion.div>

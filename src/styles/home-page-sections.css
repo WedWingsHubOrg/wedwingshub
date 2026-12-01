@@ -13,6 +13,12 @@
   position: absolute;
   inset: 0;
 }
+.hero-slideshow__upcoming-slide-preloader {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
 .hero-slideshow__content {
   position: absolute;
   inset: 0;

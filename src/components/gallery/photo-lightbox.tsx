@@ -67,6 +67,8 @@ export function PhotoLightbox({ galleryPhotos, openPhotoIndex, onChangePhotoInde
                 alt={displayedPhoto.altText}
                 width={displayedPhoto.widthInPixels}
                 height={displayedPhoto.heightInPixels}
+                sizes="90vw"
+                quality={80}
                 className="photo-lightbox__image"
               />
             </motion.div>

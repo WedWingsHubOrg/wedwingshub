@@ -21,6 +21,7 @@ export function HeroCrossfadeSlideshow({ slideshowPhotos }: { slideshowPhotos: P
   }, [activeSlideIndex, slideshowPhotos.length]);
 
   const activeSlidePhoto = slideshowPhotos[activeSlideIndex];
+  const upcomingSlidePhoto = slideshowPhotos[(activeSlideIndex + 1) % slideshowPhotos.length];
 
   return (
     <section className="hero-slideshow" aria-label="Featured wedding photographs">
@@ -44,12 +45,18 @@ export function HeroCrossfadeSlideshow({ slideshowPhotos }: { slideshowPhotos: P
               alt={activeSlidePhoto.altText}
               fill
               sizes="100vw"
-              priority={activeSlideIndex === 0}
+              preload={activeSlideIndex === 0}
+              quality={80}
               className="cover-image"
             />
           </motion.div>
         </motion.div>
       </AnimatePresence>
+
+      {/* Fetches the next slide in the background so the crossfade never waits on the network. */}
+      <div className="hero-slideshow__upcoming-slide-preloader" aria-hidden="true">
+        <Image src={upcomingSlidePhoto.imagePath} alt="" fill sizes="100vw" quality={80} loading="eager" />
+      </div>
 
       <div className="dark-image-overlay dark-image-overlay--gradient" />
 
