@@ -1,0 +1,122 @@
+.masonry-photo-gallery {
+  columns: 3;
+  column-gap: 20px;
+}
+.masonry-photo-gallery__tile {
+  display: block;
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--color-tinted-background);
+  break-inside: avoid;
+  cursor: zoom-in;
+}
+.masonry-photo-gallery__image {
+  width: 100%;
+  height: auto;
+  transition: transform 1.4s var(--smooth-easing), filter 0.8s;
+}
+.masonry-photo-gallery__tile:hover .masonry-photo-gallery__image {
+  transform: scale(1.04);
+  filter: brightness(0.92);
+}
+
+@media (max-width: 1024px) {
+  .masonry-photo-gallery {
+    columns: 2;
+  }
+}
+@media (max-width: 640px) {
+  .masonry-photo-gallery {
+    columns: 1;
+  }
+}
+
+.portfolio-category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  margin-bottom: 56px;
+}
+.portfolio-category-filter__option {
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted-text);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: color 0.4s, border-color 0.4s;
+}
+.portfolio-category-filter__option:hover,
+.portfolio-category-filter__option--selected {
+  color: var(--color-ink-text);
+  border-bottom-color: var(--color-ink-text);
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 13, 10, 0.95);
+  cursor: zoom-out;
+}
+.photo-lightbox__image-frame {
+  cursor: default;
+}
+.photo-lightbox__image {
+  width: auto;
+  height: auto;
+  max-width: 88vw;
+  max-height: 86vh;
+}
+.photo-lightbox__close-button,
+.photo-lightbox__arrow {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: var(--color-light-text);
+  font-family: var(--font-serif);
+  line-height: 1;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+.photo-lightbox__close-button:hover,
+.photo-lightbox__arrow:hover {
+  opacity: 1;
+}
+.photo-lightbox__close-button {
+  top: 20px;
+  right: 24px;
+  font-size: 44px;
+}
+.photo-lightbox__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 16px;
+  font-size: 56px;
+}
+.photo-lightbox__arrow--previous {
+  left: 8px;
+}
+.photo-lightbox__arrow--next {
+  right: 8px;
+}
+.photo-lightbox__counter {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  color: rgba(251, 248, 243, 0.7);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+}

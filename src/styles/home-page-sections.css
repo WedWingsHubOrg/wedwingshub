@@ -1,0 +1,320 @@
+/* Hero slideshow */
+.hero-slideshow {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--color-ink-text);
+  color: var(--color-light-text);
+}
+.hero-slideshow__slide,
+.hero-slideshow__ken-burns-layer {
+  position: absolute;
+  inset: 0;
+}
+.hero-slideshow__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--page-side-gutter);
+  text-align: center;
+}
+.hero-slideshow__title {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(52px, 12vw, 168px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+.hero-slideshow__title span {
+  display: inline-block;
+}
+.hero-slideshow__tagline {
+  margin: 12px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.6vw, 30px);
+}
+.hero-slideshow__progress-indicators {
+  position: absolute;
+  left: var(--page-side-gutter);
+  bottom: 40px;
+  display: flex;
+  gap: 10px;
+}
+.hero-slideshow__indicator {
+  width: 36px;
+  height: 2px;
+  padding: 0;
+  border: 0;
+  background: rgba(251, 248, 243, 0.35);
+  transition: background 0.6s, width 0.6s var(--smooth-easing);
+}
+.hero-slideshow__indicator--active {
+  width: 64px;
+  background: var(--color-light-text);
+}
+.hero-slideshow__scroll-cue {
+  position: absolute;
+  right: var(--page-side-gutter);
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.hero-slideshow__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: rgba(251, 248, 243, 0.3);
+}
+.hero-slideshow__scroll-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--color-light-text);
+  animation: scroll-line-drip 2.2s var(--smooth-easing) infinite;
+}
+@keyframes scroll-line-drip {
+  to {
+    top: 100%;
+  }
+}
+
+/* Introduction */
+.studio-introduction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 8vw, 120px);
+  align-items: center;
+}
+.studio-introduction__images {
+  position: relative;
+  padding-bottom: 18%;
+}
+.studio-introduction__tall-image {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+.studio-introduction__small-image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 10px solid var(--color-ivory-background);
+}
+
+/* Story cards */
+.wedding-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+.wedding-story-grid--two-columns {
+  grid-template-columns: repeat(2, 1fr);
+}
+.wedding-story-card {
+  display: block;
+}
+.wedding-story-card__image-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.wedding-story-card__image {
+  transition: transform 1.4s var(--smooth-easing);
+}
+.wedding-story-card:hover .wedding-story-card__image {
+  transform: scale(1.07);
+}
+.wedding-story-card__view-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 16, 12, 0.3);
+  color: var(--color-light-text);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.6s var(--smooth-easing);
+}
+.wedding-story-card:hover .wedding-story-card__view-label {
+  opacity: 1;
+}
+.wedding-story-card__couple-names {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.2;
+}
+.wedding-story-card__location {
+  margin: 4px 0 0;
+  color: var(--color-muted-text);
+}
+
+/* Parallax bands */
+.parallax-quote-band,
+.contact-call-to-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  overflow: hidden;
+  padding: var(--section-vertical-space) var(--page-side-gutter);
+  text-align: center;
+  color: var(--color-light-text);
+}
+.parallax-quote-band__content,
+.contact-call-to-action__content {
+  position: relative;
+  max-width: 900px;
+}
+.parallax-quote-band__quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(30px, 4.4vw, 56px);
+  line-height: 1.25;
+}
+.contact-call-to-action {
+  min-height: 70vh;
+}
+.contact-call-to-action__title {
+  margin: 0 0 40px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(38px, 6vw, 80px);
+  line-height: 1.1;
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+.service-card__image-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.service-card__image-frame img {
+  transition: transform 1.4s var(--smooth-easing);
+}
+.service-card:hover .service-card__image-frame img {
+  transform: scale(1.06);
+}
+.service-card__number {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-champagne-accent);
+  font-size: 20px;
+}
+.service-card__title {
+  margin: 4px 0 12px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 30px;
+}
+
+/* Statistics */
+.studio-statistics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+  border-top: 1px solid var(--color-hairline-border);
+  border-bottom: 1px solid var(--color-hairline-border);
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+.studio-statistics__value {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: 1;
+}
+
+/* Testimonials */
+.couple-testimonials {
+  text-align: center;
+}
+.couple-testimonials__stage {
+  max-width: 880px;
+  min-height: 260px;
+  margin: 0 auto;
+}
+.couple-testimonials__stage figure {
+  margin: 0;
+}
+.couple-testimonials__quote {
+  margin: 0 0 32px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.4;
+}
+.couple-testimonials__dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.couple-testimonials__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--color-ink-text);
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.4s;
+}
+.couple-testimonials__dot--active {
+  background: var(--color-ink-text);
+}
+
+@media (max-width: 960px) {
+  .studio-introduction,
+  .wedding-story-grid,
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .wedding-story-grid--two-columns {
+    grid-template-columns: 1fr;
+  }
+  .studio-statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-slideshow__scroll-cue {
+    display: none;
+  }
+}

@@ -1,0 +1,151 @@
+/* Banner at the top of every inner page */
+.page-intro-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 78vh;
+  min-height: 480px;
+  overflow: hidden;
+  padding: 0 var(--page-side-gutter) clamp(48px, 8vw, 96px);
+  background: var(--color-ink-text);
+  color: var(--color-light-text);
+}
+.page-intro-banner__content {
+  position: relative;
+  max-width: 900px;
+}
+.page-intro-banner__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(44px, 8vw, 112px);
+  line-height: 1.02;
+}
+.page-intro-banner__subtitle {
+  margin: 16px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 28px);
+}
+
+/* Story detail */
+.story-lead-paragraph {
+  margin: 0 0 32px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.35;
+}
+.next-story-link {
+  text-align: center;
+  border-top: 1px solid var(--color-hairline-border);
+}
+.next-story-link__title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 80px);
+  transition: color 0.5s;
+}
+.next-story-link__title:hover {
+  color: var(--color-champagne-accent);
+}
+
+/* About */
+.about-split-layout,
+.contact-split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 8vw, 120px);
+  align-items: center;
+}
+.about-split-layout__image {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+}
+
+/* Contact */
+.contact-split-layout {
+  align-items: start;
+}
+.contact-details-list {
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 18px;
+}
+.contact-details-list a:hover {
+  color: var(--color-champagne-accent);
+}
+.contact-details-list--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.wedding-enquiry-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 24px;
+}
+.wedding-enquiry-form__field {
+  display: flex;
+  flex-direction: column;
+}
+.wedding-enquiry-form__field .eyebrow-label {
+  margin-bottom: 6px;
+  color: var(--color-muted-text);
+}
+.wedding-enquiry-form__field--full-width,
+.wedding-enquiry-form__actions {
+  grid-column: 1 / -1;
+}
+.wedding-enquiry-form input,
+.wedding-enquiry-form textarea {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-hairline-border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink-text);
+  font: inherit;
+  font-size: 17px;
+  resize: vertical;
+  transition: border-color 0.4s;
+}
+.wedding-enquiry-form input:focus,
+.wedding-enquiry-form textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-champagne-accent);
+}
+.wedding-enquiry-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* 404 */
+.page-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  background: var(--color-ink-text);
+  color: var(--color-light-text);
+}
+.page-not-found .outline-button {
+  border-color: var(--color-light-text);
+  color: var(--color-light-text);
+}
+
+@media (max-width: 960px) {
+  .about-split-layout,
+  .contact-split-layout,
+  .wedding-enquiry-form {
+    grid-template-columns: 1fr;
+  }
+}
