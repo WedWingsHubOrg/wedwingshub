@@ -1,6 +1,6 @@
 # WedWingsHub
 
-Wedding photography portfolio built with Next.js (App Router), hosted on Vercel.
+Wedding photography portfolio built with Next.js (App Router), hosted on Cloudflare Pages.
 
 ## Run locally
 
@@ -8,7 +8,7 @@ Wedding photography portfolio built with Next.js (App Router), hosted on Vercel.
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # production build
-npm start          # serves the production build locally
+npm start          # serves ./out locally
 ```
 
 ## Where things live
@@ -29,7 +29,18 @@ npm start          # serves the production build locally
 ### Adding a wedding story
 Add an object to `ALL_WEDDING_STORIES` in `src/services/wedding-stories-service.ts`. The page `/stories/<storySlug>/` is generated at build time.
 
-## Deploying (Vercel)
-The project is connected to Vercel through its GitHub integration: every push to `main` deploys to production and every other branch gets a preview URL. No GitHub Actions workflow is needed.
+## Deploying (Cloudflare Pages)
+The site is a static export. Cloudflare Pages builds it from GitHub on every push to `main`.
 
-Images in `public/images/` are served through the Next.js image optimizer (AVIF/WebP, resized per screen), so keep the originals large (about 1800px wide) and let Vercel do the rest.
+| Setting | Value |
+| --- | --- |
+| Framework preset | None (or "Next.js (Static HTML Export)") |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Node version | from `.node-version` (22) |
+
+### Images
+`npm run build` (and `npm run dev`) first runs `scripts/generate-optimized-images.mjs`, which turns every photo in
+`public/images/` into WebP files at 256/480/828/1200/1800px in `public/optimized-images/` (git-ignored).
+`<Image>` picks the right size through `src/image-loading/prebuilt-optimized-image-loader.ts`.
+Keep originals around 1800px wide. Caching headers live in `public/_headers`.

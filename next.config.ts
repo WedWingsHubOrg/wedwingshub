@@ -1,24 +1,22 @@
 import type { NextConfig } from "next";
+import {
+  RESPONSIVE_IMAGE_WIDTHS_IN_PIXELS,
+  SMALL_FIXED_IMAGE_WIDTHS_IN_PIXELS,
+} from "./src/image-loading/responsive-image-widths.mjs";
 
-const ONE_YEAR_IN_SECONDS = 60 * 60 * 24 * 365;
-
-// Deployed on Vercel: photos are resized per device and served as AVIF/WebP by the Next.js image optimizer.
+// Static export for Cloudflare Pages (build output: `out/`).
+// Photos are pre-resized to WebP at build time by scripts/generate-optimized-images.mjs,
+// and <Image> picks the right size through the custom loader below.
 const nextConfiguration: NextConfig = {
+  output: "export",
   trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [70, 75, 80],
-    minimumCacheTTL: ONE_YEAR_IN_SECONDS,
-  },
-  async headers() {
-    return [
-      {
-        source: "/images/:imageFileName*",
-        headers: [{ key: "Cache-Control", value: `public, max-age=${ONE_YEAR_IN_SECONDS}, immutable` }],
-      },
-    ];
+    loader: "custom",
+    loaderFile: "./src/image-loading/prebuilt-optimized-image-loader.ts",
+    deviceSizes: RESPONSIVE_IMAGE_WIDTHS_IN_PIXELS,
+    imageSizes: SMALL_FIXED_IMAGE_WIDTHS_IN_PIXELS,
   },
 };
 
